@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirchhoff's Laws & Circuit Analysis - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .task-box {
+            border-left: 4px solid #a855f7;
+            background: #faf5ff;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        .formula {
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-slate-950 text-white py-12 px-6 shadow-lg border-b border-purple-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-200 to-indigo-400">
+                Kirchhoff's Laws
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-purple-950 text-purple-300 border border-purple-800/50 px-3 py-1 rounded-full text-sm font-semibold">First Law (Junction Rule)</span>
+                <span class="bg-purple-950 text-purple-300 border border-purple-800/50 px-3 py-1 rounded-full text-sm font-semibold">Second Law (Loop Rule)</span>
+                <span class="bg-purple-950 text-purple-300 border border-purple-800/50 px-3 py-1 rounded-full text-sm font-semibold">Conservation of Charge</span>
+                <span class="bg-purple-950 text-purple-300 border border-purple-800/50 px-3 py-1 rounded-full text-sm font-semibold">Conservation of Energy</span>
+            </div>
+            <div class="bg-purple-950/40 p-6 rounded-xl border border-purple-900/40">
+                <div class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-1">AQA / OCR / EDEXCEL / IB</div>
+                <h2 class="text-xl font-semibold mb-2 text-purple-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>State Kirchhoff's First Law and explain its connection to the conservation of electric charge.</li>
+                    <li>State Kirchhoff's Second Law and explain its connection to the conservation of energy.</li>
+                    <li>Perform calculations to solve currents and potential drops in multi-loop resistor networks.</li>
+                    <li>Analyze microscopically how charge carriers execute circular loops and branch at junctions.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science -->
+        <section class="prose prose-indigo max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "The development of scientific laws often relies on generalizing fundamental conservation principles to solve complex, multi-loop systems. In 1845, Gustav Kirchhoff extended Georg Ohm’s work on simple conductors by formulating his two circuit laws. By recognizing that electric charge must be conserved at any junction (First Law) and energy must be conserved around any closed loop (Second Law), Kirchhoff provided a powerful mathematical framework for analyzing complex networks. This progression from simple linear relationships to multi-loop systemic laws highlights how science builds systematically upon existing theories, translating universal conservation principles—charge and energy—into practical, highly predictive engineering tools."
+            </p>
+        </section>
+
+        <!-- Section 1: Kirchhoff's First Law -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">1. Kirchhoff's First Law (The Junction Rule)</h2>
+            <p>
+                Kirchhoff's First Law applies to any electrical junction (or node) where three or more conductors meet. It states:
+            </p>
+            <div class="bg-purple-50 border border-purple-200 p-6 rounded-xl text-center font-serif text-lg italic text-purple-950">
+                "The sum of currents entering any junction is exactly equal to the sum of currents leaving that junction."
+            </div>
+            <div class="derivation-block text-center text-xl font-bold text-slate-900">
+                $$\Sigma I_{\text{in}} = \Sigma I_{\text{out}} \implies \sum_{k=1}^{n} I_k = 0$$
+            </div>
+            
+            <h3 class="font-bold text-lg text-purple-950 mt-6">Conservation of Charge</h3>
+            <p class="text-sm leading-relaxed">
+                The Junction Rule is a direct physical consequence of the **Conservation of Electric Charge**. Because charge cannot build up, disperse, or be destroyed at a single zero-volume point, the net rate of charge entering a junction must exactly equal the rate of charge leaving it. 
+            </p>
+
+            <!-- Junction Vector Diagram -->
+            <div class="flex justify-center my-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col items-center max-w-sm w-full">
+                    <h4 class="font-bold text-xs text-slate-500 mb-4 uppercase tracking-wider">Node Junction Current Vectors</h4>
+                    <svg width="200" height="150" viewBox="0 0 200 150" class="overflow-visible">
+                        <!-- Junction Center Node -->
+                        <circle cx="100" cy="75" r="5" fill="#a855f7" />
+                        
+                        <!-- Inflowing currents -->
+                        <path d="M 30 30 L 95 72" stroke="#475569" stroke-width="2" />
+                        <path d="M 30 120 L 95 78" stroke="#475569" stroke-width="2" />
+                        <!-- Outflowing current -->
+                        <path d="M 105 75 L 170 75" stroke="#475569" stroke-width="2" />
+
+                        <!-- Vector arrows -->
+                        <polygon points="60,49 67,54 62,57" fill="#ef4444" /> <!-- I1 -->
+                        <polygon points="60,101 62,93 67,98" fill="#ef4444" /> <!-- I2 -->
+                        <polygon points="135,72 142,75 135,78" fill="#10b981" /> <!-- I3 -->
+
+                        <!-- Labels -->
+                        <text x="25" y="25" font-size="9" font-weight="bold" fill="#ef4444" text-anchor="end">I₁ = +5 A</text>
+                        <text x="25" y="130" font-size="9" font-weight="bold" fill="#ef4444" text-anchor="end">I₂ = +4 A</text>
+                        <text x="175" y="78" font-size="9" font-weight="bold" fill="#10b981">I₃ = -9 A</text>
+                        
+                        <!-- Conservation formula inside diagram -->
+                        <text x="110" y="55" font-size="8" fill="#a855f7" font-weight="bold">Node</text>
+                        <text x="100" y="105" font-size="8" fill="#475569" font-weight="bold" text-anchor="middle">I₁ + I₂ + I₃ = 0</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Kirchhoff's Second Law -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">2. Kirchhoff's Second Law (The Loop Rule)</h2>
+            <p>
+                Kirchhoff's Second Law applies to any closed loop path around a circuit. It states:
+            </p>
+            <div class="bg-purple-50 border border-purple-200 p-6 rounded-xl text-center font-serif text-lg italic text-purple-950">
+                "The algebraic sum of all potential variations around any closed loop in a circuit is exactly zero."
+            </div>
+            <div class="derivation-block text-center text-xl font-bold text-slate-900">
+                $$\sum \text{EMFs} = \sum \text{Potential Drops} \implies \sum_{k=1}^{n} V_k = 0$$
+            </div>
+
+            <h3 class="font-bold text-lg text-purple-950 mt-6">Conservation of Energy</h3>
+            <p class="text-sm leading-relaxed">
+                The Loop Rule is a direct physical consequence of the **Conservation of Energy**. As a unit test charge travels along a closed circular path and returns to its starting coordinate, it must possess the exact same electrical potential energy. Any potential energy gained (EMF steps) must be completely spent across the resistive loads (voltage drops).
+            </p>
+
+            <h3 class="font-bold text-base text-slate-800 mt-4">Sign Conventions for Loop Traversal</h3>
+            <div class="bg-white rounded-xl border border-slate-200 p-5 overflow-x-auto text-xs font-mono">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700">
+                            <th class="p-2 border">Circuit Component</th>
+                            <th class="p-2 border">Traversal Direction</th>
+                            <th class="p-2 border">Potential Change ($V_k$)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="p-2 border font-bold font-sans" rowspan="2">Battery / EMF Source ($\mathcal{E}$)</td>
+                            <td class="p-2 border">Negative to Positive terminal (short to long plate)</td>
+                            <td class="p-2 border text-green-600 font-bold">$+\mathcal{E}$ (Potential Gain)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border">Positive to Negative terminal (long to short plate)</td>
+                            <td class="p-2 border text-red-600 font-bold">$-\mathcal{E}$ (Potential Drop)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border font-bold font-sans" rowspan="2">Resistor ($R$)</td>
+                            <td class="p-2 border">In the same direction as the branch current ($I$)</td>
+                            <td class="p-2 border text-red-600 font-bold">$-I R$ (Potential Drop)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border">Opposite to the direction of the branch current ($I$)</td>
+                            <td class="p-2 border text-green-600 font-bold">$+I R$ (Potential Gain)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Sandbox (Circular loop analysis) -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">3. Virtual Lab: Circular Charge Loops &amp; Junctions</h2>
+            <p class="text-sm">
+                This simulator demonstrates both of Kirchhoff's Laws by representing the circuit path as a **circular wire loop**.
+                Free charge carriers (electrons) orbit around the circular loop. Toggle the **Applied Voltage** and **Resistances** to see the circular current velocities scale.
+            </p>
+            <p class="text-sm">
+                <strong>Kirchhoff's Second Law verification:</strong> Select the **Enable Voltmeter Probe** option. Move your mouse or drag your touch around the circular path to trace a complete closed loop. Watch the potential tracker register drops and gains, verifying that the integrated sum of potentials over the circular orbit is exactly zero ($\Sigma V_k = 0$)!
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left: Circular Loop Canvas (5 cols) -->
+                <div class="canvas-container h-[460px] flex flex-col justify-between p-4 bg-slate-900 lg:col-span-5">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Loop Orbit: <span id="lbl-loop-status" class="text-purple-400 font-bold">Closed Circuit</span></div>
+                        <div>Total Current: <span id="lbl-loop-current" class="text-yellow-400 font-bold">1.25 A</span></div>
+                    </div>
+
+                    <!-- Interactive Circular Loop Canvas -->
+                    <div class="relative w-full h-56 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <canvas id="canvas-circular-loop" class="w-full h-full block cursor-crosshair"></canvas>
+                    </div>
+
+                    <!-- Sliders & Toggles -->
+                    <div class="grid grid-cols-1 gap-2 text-white text-xs">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-slate-300 font-semibold">Interactive Voltmeter Probe:</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="toggle-probe" class="sr-only peer" onchange="toggleVoltmeterProbe()">
+                                <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-purple-600"></div>
+                            </label>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="resetLoopSim()" class="w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 rounded text-center text-xs transition">Reset Circuit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Real-time kinetic and potential analysis (7 cols) -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 lg:col-span-7 h-[460px] flex flex-col justify-between shadow-sm">
+                    <h4 class="font-bold text-lg text-slate-800 border-b pb-2 flex justify-between">
+                        <span>Real-time Potential Integrator</span>
+                        <span id="lbl-probe-active" class="text-xs text-red-500 font-mono hidden">PROBE ATTACHED</span>
+                    </h4>
+
+                    <!-- Parameters control panel -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div>
+                            <label class="block text-slate-600 font-semibold mb-1 flex justify-between">
+                                <span>Battery (EMF):</span>
+                                <span id="lbl-slider-v" class="text-purple-600 font-bold">9.0 V</span>
+                            </label>
+                            <input type="range" id="slider-voltage" min="3.0" max="15.0" step="0.5" value="9.0" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="updateCircuitParams()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-600 font-semibold mb-1 flex justify-between">
+                                <span>Resistor R₁:</span>
+                                <span id="lbl-slider-r1" class="text-purple-600 font-bold">4.0 Ω</span>
+                            </label>
+                            <input type="range" id="slider-r1" min="1.0" max="8.0" step="0.5" value="4.0" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="updateCircuitParams()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-600 font-semibold mb-1 flex justify-between">
+                                <span>Resistor R₂:</span>
+                                <span id="lbl-slider-r2" class="text-purple-600 font-bold">2.0 Ω</span>
+                            </label>
+                            <input type="range" id="slider-r2" min="1.0" max="8.0" step="0.5" value="2.0" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="updateCircuitParams()">
+                        </div>
+                    </div>
+
+                    <!-- Live integration values -->
+                    <div class="grid grid-cols-2 gap-4 font-mono text-xs">
+                        <div class="bg-slate-900 text-white p-3 rounded-lg">
+                            <span class="text-[10px] text-slate-400 block uppercase font-bold">Potential at Probe ($V_p$)</span>
+                            <span id="lbl-probe-potential" class="font-bold text-cyan-400 text-sm">0.0 V</span>
+                        </div>
+                        <div class="bg-slate-950 text-white p-3 rounded-lg">
+                            <span class="text-[10px] text-slate-400 block uppercase font-bold">Loop sum ($\Sigma V_k$)</span>
+                            <span id="lbl-loop-integration" class="font-bold text-cyan-400 text-sm">0.0 V</span>
+                        </div>
+                        <div class="bg-slate-900 text-white p-3 rounded-lg">
+                            <span class="text-[10px] text-slate-400 block uppercase font-bold">Drop across R₁ ($V_1$)</span>
+                            <span id="lbl-r1-drop" class="font-bold text-red-400 text-sm">-6.0 V</span>
+                        </div>
+                        <div class="bg-slate-900 text-white p-3 rounded-lg">
+                            <span class="text-[10px] text-slate-400 block uppercase font-bold">Drop across R₂ ($V_2$)</span>
+                            <span id="lbl-r2-drop" class="font-bold text-red-400 text-sm">-3.0 V</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50 border border-purple-200 p-2.5 rounded text-[10px] text-purple-950 leading-tight">
+                        💡 <strong>Try this:</strong> Turn on the Voltmeter Probe, then slowly trace your cursor clockwise around the path, starting at the battery negative terminal (bottom-center). Watch the potential rise as you cross the battery, and drop across each resistor, returning to exactly 0 V!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Solved Worked Example -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">4. Solved Worked Example: Multi-Loop Network</h2>
+            <p class="text-sm">
+                Let's analyze a complete multi-loop circuit problem to understand how we construct simultaneous linear equations using both Kirchhoff's Junction and Loop rules.
+            </p>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded font-bold">Worked Example: Dual-Loop Mesh Analysis</span>
+                
+                <!-- SVG schematic for worked example -->
+                <div class="canvas-container h-[220px] bg-slate-950 border border-slate-800 flex items-center justify-center p-2">
+                    <svg width="340" height="180" viewBox="0 0 340 180" class="overflow-visible">
+                        <!-- Left Loop -->
+                        <rect x="40" y="40" width="130" height="100" fill="none" stroke="#475569" stroke-width="2" />
+                        <!-- Right Loop -->
+                        <rect x="170" y="40" width="130" height="100" fill="none" stroke="#475569" stroke-width="2" />
+
+                        <!-- Left battery (12V) -->
+                        <g transform="translate(40, 90) rotate(-90)">
+                            <rect x="-15" y="-8" width="30" height="16" fill="#0f172a" />
+                            <line x1="-12" y1="-6" x2="-12" y2="6" stroke="#38bdf8" stroke-width="3" /> <!-- - -->
+                            <line x1="12" y1="-10" x2="12" y2="10" stroke="#ef4444" stroke-width="2" /> <!-- + -->
+                            <text x="0" y="-14" font-size="8" fill="#ffffff" text-anchor="middle">12 V</text>
+                        </g>
+
+                        <!-- Middle battery (4V) -->
+                        <g transform="translate(170, 110) rotate(-90)">
+                            <rect x="-15" y="-8" width="30" height="16" fill="#0f172a" />
+                            <line x1="-12" y1="-6" x2="-12" y2="6" stroke="#38bdf8" stroke-width="3" /> <!-- - -->
+                            <line x1="12" y1="-10" x2="12" y2="10" stroke="#ef4444" stroke-width="2" /> <!-- + -->
+                            <text x="20" y="4" font-size="8" fill="#ffffff">4 V</text>
+                        </g>
+
+                        <!-- Left resistor (10 Ohm) -->
+                        <g transform="translate(105, 40)">
+                            <rect x="-18" y="-8" width="36" height="16" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="4" font-size="7" fill="#ffffff" text-anchor="middle">10 Ω</text>
+                        </g>
+                        <!-- Middle resistor (5 Ohm) -->
+                        <g transform="translate(170, 65)">
+                            <rect x="-8" y="-14" width="16" height="28" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="3" font-size="7" fill="#ffffff" text-anchor="middle">5 Ω</text>
+                        </g>
+                        <!-- Right resistor (2 Ohm) -->
+                        <g transform="translate(300, 90)">
+                            <rect x="-8" y="-18" width="16" height="36" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="4" font-size="7" fill="#ffffff" text-anchor="middle">2 Ω</text>
+                        </g>
+
+                        <!-- Current vectors (All defined as flowing upwards to top-middle node b) -->
+                        <path d="M 40 140 L 40 120" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple-ex)" />
+                        <text x="48" y="125" font-size="8" fill="#a855f7" font-weight="bold">I₁</text>
+
+                        <path d="M 170 140 L 170 135" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple-ex)" />
+                        <text x="178" y="132" font-size="8" fill="#a855f7" font-weight="bold">I₂</text>
+
+                        <path d="M 300 140 L 300 120" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple-ex)" />
+                        <text x="308" y="125" font-size="8" fill="#a855f7" font-weight="bold">I₃</text>
+
+                        <text x="170" y="32" font-size="9" fill="#cbd5e1" font-weight="bold" text-anchor="middle">node b</text>
+
+                        <defs>
+                            <marker id="arrow-purple-ex" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#a855f7" /></marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <p class="text-sm text-slate-700 leading-relaxed mt-4">
+                    <strong>Question:</strong> In the dual-loop circuit above, a $12\text{ V}$ battery on the left and a $4\text{ V}$ battery in the center drive current through three resistors ($10\ \Omega$, $5\ \Omega$, and $2\ \Omega$). Solve for the three branch currents $I_1, I_2,$ and $I_3$ defined as pointing upwards at node $b$.
+                </p>
+
+                <div class="derivation-block text-xs space-y-4 font-serif">
+                    <p class="font-bold font-sans text-slate-900 text-sm">Step-by-step Mathematical Derivation:</p>
+                    
+                    <p><b>Step 1: Apply Kirchhoff's First Law (The Junction Rule) at node $b$</b><br>
+                    Since $I_1, I_2, I_3$ are all defined as flowing upwards, they all enter the top junction $b$. Conservation of charge requires:
+                    $$I_1 + I_2 + I_3 = 0 \implies I_1 = -(I_2 + I_3) \quad (\text{Equation 1})$$</p>
+
+                    <p><b>Step 2: Apply the Loop Rule (Loop 1 - Left)</b><br>
+                    We traverse the left-hand loop in a clockwise direction starting from the bottom-left corner:
+                    $$\sum V = 0 \implies +12\text{ V} - I_1 \cdot 10\ \Omega + I_2 \cdot 5\ \Omega - 4\text{ V} = 0$$
+                    Simplify and group the constant voltage values:
+                    $$8 - 10 I_1 + 5 I_2 = 0 \implies 2 I_1 - I_2 = 1.6 \quad (\text{Equation 2})$$</p>
+
+                    <p><b>Step 3: Apply the Loop Rule (Loop 2 - Right)</b><br>
+                    We traverse the right-hand loop in a clockwise direction starting from the bottom-middle node:
+                    $$\sum V = 0 \implies +4\text{ V} - I_2 \cdot 5\ \Omega + I_3 \cdot 2\ \Omega = 0$$
+                    $$\implies 5 I_2 - 2 I_3 = 4 \implies I_3 = \frac{5 I_2 - 4}{2} = 2.5 I_2 - 2 \quad (\text{Equation 3})$$</p>
+
+                    <p><b>Step 4: Combine the simultaneous linear equations</b><br>
+                    Substitute Equation 3 ($I_3$ in terms of $I_2$) into Equation 1 to find $I_1$ in terms of $I_2$:
+                    $$I_1 = -(I_2 + 2.5 I_2 - 2) = -(3.5 I_2 - 2) = 2 - 3.5 I_2 \quad (\text{Equation 4})$$
+                    Now, substitute Equation 4 into Equation 2:
+                    $$2(2 - 3.5 I_2) - I_2 = 1.6 \implies 4 - 7 I_2 - I_2 = 1.6$$
+                    $$4 - 8 I_2 = 1.6 \implies 8 I_2 = 2.4 \implies \mathbf{I_2 = 0.30\text{ A}}$$</p>
+
+                    <p><b>Step 5: Solve for the remaining currents</b><br>
+                    • Use Equation 3 to find $I_3$:
+                    $$I_3 = 2.5(0.30) - 2 = 0.75 - 2 = \mathbf{-1.25\text{ A}}$$
+                    • Use Equation 4 to find $I_1$:
+                    $$I_1 = 2 - 3.5(0.30) = 2 - 1.05 = \mathbf{0.95\text{ A}}$$</p>
+
+                    <p><b>Conclusion &amp; Physical Verification:</b><br>
+                    The calculated branch currents are **$I_1 = 0.95\text{ A}$**, **$I_2 = 0.30\text{ A}$**, and **$I_3 = -1.25\text{ A}$**. 
+                    <br>• The negative sign on $I_3$ indicates that current actually flows downwards (away from node $b$) in the rightmost branch.
+                    <br>• Let's verify the Junction Rule: $I_1 + I_2 + I_3 = 0.95\text{ A} + 0.30\text{ A} + (-1.25\text{ A}) = 0$, confirming perfect charge conservation!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Calculation Workbook -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">5. Calculation Workbook</h2>
+            <p class="text-sm">
+                Apply Kirchhoff's Laws to solve these classic circuit scenarios directly from your textbook slides.
+            </p>
+
+            <!-- Task 1: Kirchhoff's First Law (The Junction Node) -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-purple-900">Task 1: Current Junction Conservation</h3>
+                    <span class="text-slate-400 font-mono text-sm">[3 Marks]</span>
+                </div>
+                
+                <!-- Junction diagram -->
+                <div class="canvas-container h-44 bg-slate-950 border border-slate-800 flex items-center justify-center p-2 mb-4">
+                    <svg width="240" height="150" viewBox="0 0 240 150" class="overflow-visible">
+                        <!-- Left-side incoming branches to Left Node (100, 75) -->
+                        <line x1="40" y1="35" x2="100" y2="75" stroke="#94a3b8" stroke-width="2.5" />
+                        <line x1="40" y1="115" x2="100" y2="75" stroke="#94a3b8" stroke-width="2.5" />
+                        
+                        <!-- Central link between Left Node (100, 75) and Right Node (160, 75) -->
+                        <line x1="100" y1="75" x2="160" y2="75" stroke="#94a3b8" stroke-width="2.5" />
+                        
+                        <!-- Right-side outgoing branches from Right Node (160, 75) -->
+                        <line x1="160" y1="75" x2="210" y2="35" stroke="#94a3b8" stroke-width="2.5" />
+                        <line x1="160" y1="75" x2="220" y2="75" stroke="#94a3b8" stroke-width="2.5" />
+                        <line x1="160" y1="75" x2="210" y2="115" stroke="#94a3b8" stroke-width="2.5" />
+
+                        <!-- Node dots -->
+                        <circle cx="100" cy="75" r="4.5" fill="#f59e0b" />
+                        <circle cx="160" cy="75" r="4.5" fill="#f59e0b" />
+
+                        <!-- Directional Arrows (correctly placed) -->
+                        <!-- 5A (Incoming top-left, pointing towards (100, 75)) -->
+                        <polygon points="74,58 73,49 66,53" fill="#ef4444" />
+                        
+                        <!-- I (Incoming bottom-left, pointing towards (100, 75)) -->
+                        <polygon points="74,92 66,97 73,101" fill="#ef4444" />
+                        
+                        <!-- Central link current (Outgoing from Left Node (100,75), pointing towards (160, 75)) -->
+                        <polygon points="135,75 127,70 127,80" fill="#94a3b8" />
+
+                        <!-- 3A (Outgoing top-right, pointing away from (160, 75) towards (210, 35)) -->
+                        <polygon points="191,51 181,49 186,55" fill="#10b981" />
+                        
+                        <!-- 4A (Outgoing middle-right, pointing away from (160, 75) towards (220, 75)) -->
+                        <polygon points="195,75 187,70 187,80" fill="#10b981" />
+                        
+                        <!-- 2A (Outgoing bottom-right, pointing away from (160, 75) towards (210, 115)) -->
+                        <polygon points="191,99 186,95 181,101" fill="#10b981" />
+
+                        <!-- Labels -->
+                        <text x="35" y="30" font-size="9" font-weight="bold" fill="#ef4444" text-anchor="end">5 A</text>
+                        <text x="35" y="125" font-size="9" font-weight="bold" fill="#ef4444" text-anchor="end">I</text>
+                        <text x="215" y="30" font-size="9" font-weight="bold" fill="#10b981">3 A</text>
+                        <text x="225" y="78" font-size="9" font-weight="bold" fill="#10b981">4 A</text>
+                        <text x="215" y="125" font-size="9" font-weight="bold" fill="#10b981">2 A</text>
+                    </svg>
+                </div>
+
+                <p class="mb-4 text-sm leading-relaxed">
+                    Refer to the junction network above. Given the current directions and values indicated, apply Kirchhoff's First Law (Current Law) to determine the value and direction of current $I$.
+                </p>
+
+                <div class="space-y-4 text-sm font-sans">
+                    <div class="space-y-2">
+                        <p class="font-bold">Calculate the current $I$ (in Amperes). [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Current I" step="0.1">
+                            <span class="text-slate-500 font-semibold">A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask1()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold">Check Answer</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-purple-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p>Apply the conservation of charge at each node sequentially, starting from the right node where all branch values except one are known:</p>
+                    <p><b>Step 1: Analyze the right node</b><br>
+                    Let's look at the current entering and leaving the right node: <br>
+                    Current entering the right node is the middle branch current $I_{\text{mid}}$. <br>
+                    Currents leaving the right node are $3\text{ A}$ (top-right), $4\text{ A}$ (middle-right), and $2\text{ A}$ (bottom-right):<br>
+                    $$\Sigma I_{\text{in}} = \Sigma I_{\text{out}} \implies I_{\text{mid}} = 3\text{ A} + 4\text{ A} + 2\text{ A} = \mathbf{9\text{ A}}$$</p>
+                    
+                    <p><b>Step 2: Analyze the left node</b><br>
+                    The total current leaving the left node rightwards is $I_{\text{mid}} = 9\text{ A}$. <br>
+                    The currents entering the left node are $5\text{ A}$ (top-left) and $I$ (bottom-left):<br>
+                    $$\Sigma I_{\text{in}} = \Sigma I_{\text{out}} \implies 5\text{ A} + I = 9\text{ A} \implies I = 9 - 5 = \mathbf{4\text{ A}}$$ (The current $I$ is exactly $4\text{ A}$ entering the junction).</p>
+                </div>
+            </div>
+
+            <!-- Task 2: Kirchhoff's Second Law (Dual-Loop Voltages) -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-purple-900">Task 2: Dual-Loop Voltage drops</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                
+                <!-- Circuit schematic -->
+                <div class="canvas-container h-[220px] bg-slate-950 border border-slate-800 flex items-center justify-center p-2 mb-4">
+                    <svg width="340" height="180" viewBox="0 0 340 180" class="overflow-visible">
+                        <!-- Main loop lines -->
+                        <rect x="40" y="40" width="260" height="100" fill="none" stroke="#475569" stroke-width="2" />
+                        <!-- Middle branch vertical divider -->
+                        <line x1="170" y1="40" x2="170" y2="140" stroke="#475569" stroke-width="2" />
+
+                        <!-- Left battery (9V) -->
+                        <g transform="translate(40, 90) rotate(-90)">
+                            <rect x="-15" y="-8" width="30" height="16" fill="#0f172a" />
+                            <line x1="-12" y1="-10" x2="-12" y2="10" stroke="#ef4444" stroke-width="2" /> <!-- + -->
+                            <line x1="12" y1="-6" x2="12" y2="6" stroke="#38bdf8" stroke-width="3" /> <!-- - -->
+                            <text x="0" y="-14" font-size="8" fill="#ffffff" text-anchor="middle">9 V</text>
+                        </g>
+
+                        <!-- Left top resistor (-2V) -->
+                        <g transform="translate(105, 40)">
+                            <rect x="-18" y="-8" width="36" height="16" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="4" font-size="7" fill="#ffffff" text-anchor="middle">-2 V</text>
+                        </g>
+                        <!-- Right top resistor (-3V) -->
+                        <g transform="translate(235, 40)">
+                            <rect x="-18" y="-8" width="36" height="16" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="4" font-size="7" fill="#ffffff" text-anchor="middle">-3 V</text>
+                        </g>
+
+                        <!-- Left bottom resistor (-1V) -->
+                        <g transform="translate(105, 140)">
+                            <rect x="-18" y="-8" width="36" height="16" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="4" font-size="7" fill="#ffffff" text-anchor="middle">-1 V</text>
+                        </g>
+                        <!-- Right bottom resistor (-2V) -->
+                        <g transform="translate(235, 140)">
+                            <rect x="-18" y="-8" width="36" height="16" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="4" font-size="7" fill="#ffffff" text-anchor="middle">-2 V</text>
+                        </g>
+
+                        <!-- Middle vertical resistor (VA) -->
+                        <g transform="translate(170, 90)">
+                            <rect x="-8" y="-18" width="16" height="36" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
+                            <text x="0" y="4" font-size="8" fill="#fb923c" font-weight="bold" text-anchor="middle">VA</text>
+                        </g>
+                        <!-- Right vertical resistor (VB) -->
+                        <g transform="translate(300, 90)">
+                            <rect x="-8" y="-18" width="16" height="36" fill="#0f172a" stroke="#fb923c" stroke-width="1.5" />
+                            <text x="0" y="4" font-size="8" fill="#fb923c" font-weight="bold" text-anchor="middle">VB</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <p class="mb-4 text-sm leading-relaxed">
+                    A dual-loop circuit is driven by a $9\text{ V}$ battery. The constant potential drops across five resistors are shown, with two unknown values $V_A$ and $V_B$. Use Kirchhoff's Second Law (Loop Rule) to solve these unknowns.
+                </p>
+
+                <div class="space-y-4 text-sm font-sans">
+                    <div class="space-y-2">
+                        <p class="font-bold">a) Calculate the voltage $V_A$ across the middle resistor. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Voltage VA" step="0.1">
+                            <span class="text-slate-500 font-semibold">V</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">b) Calculate the voltage $V_B$ across the right-hand resistor. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Voltage VB" step="0.1">
+                            <span class="text-slate-500 font-semibold">V</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask2()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-purple-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Solving for $V_A$</b><br>
+                    Apply Kirchhoff's Second Law around the **left closed loop**, traversing clockwise starting from the bottom-left corner:<br>
+                    $$\sum V_k = 0 \implies +9\text{ V} - 2\text{ V} - V_A - 1\text{ V} = 0$$<br>
+                    $$9 - 3 - V_A = 0 \implies 6 - V_A = 0 \implies V_A = \mathbf{6.0\text{ V}}.$$</p>
+                    
+                    <p><b>Part b): Solving for $V_B$</b><br>
+                    Apply Kirchhoff's Second Law around the **right closed loop**, traversing clockwise. Here, $V_A$ acts as our potential source for the right-hand mesh segment:<br>
+                    $$\sum V_k = 0 \implies +V_A - 3\text{ V} - V_B - 2\text{ V} = 0$$<br>
+                    Substitute $V_A = 6.0\text{ V}$:<br>
+                    $$6.0 - 5.0 - V_B = 0 \implies 1.0 - V_B = 0 \implies V_B = \mathbf{1.0\text{ V}}.$$</p>
+                </div>
+            </div>
+
+            <!-- Task 3: Multi-Loop Resistor Solver -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-purple-900">Task 3: Dual-Loop Mesh Current Solver</h3>
+                    <span class="text-slate-400 font-mono text-sm">[10 Marks]</span>
+                </div>
+
+                <!-- Live multi-loop schematic -->
+                <div class="canvas-container h-[220px] bg-slate-950 border border-slate-800 flex items-center justify-center p-2 mb-4">
+                    <svg width="340" height="180" viewBox="0 0 340 180" class="overflow-visible">
+                        <!-- Left Loop -->
+                        <rect x="40" y="40" width="130" height="100" fill="none" stroke="#475569" stroke-width="2" />
+                        <!-- Right Loop -->
+                        <rect x="170" y="40" width="130" height="100" fill="none" stroke="#475569" stroke-width="2" />
+
+                        <!-- Left battery (9V) -->
+                        <g transform="translate(40, 90) rotate(-90)">
+                            <rect x="-15" y="-8" width="30" height="16" fill="#0f172a" />
+                            <!-- Corrected polarity: negative terminal at bottom, positive terminal at top -->
+                            <line x1="-12" y1="-6" x2="-12" y2="6" stroke="#38bdf8" stroke-width="3" /> <!-- - (bottom) -->
+                            <line x1="12" y1="-10" x2="12" y2="10" stroke="#ef4444" stroke-width="2" /> <!-- + (top) -->
+                            <text x="0" y="-14" font-size="8" fill="#ffffff" text-anchor="middle">9 V</text>
+                        </g>
+
+                        <!-- Middle battery (3V) -->
+                        <g transform="translate(170, 110) rotate(-90)">
+                            <rect x="-15" y="-8" width="30" height="16" fill="#0f172a" />
+                            <!-- Corrected polarity: negative terminal at bottom, positive terminal at top -->
+                            <line x1="-12" y1="-6" x2="-12" y2="6" stroke="#38bdf8" stroke-width="3" /> <!-- - (bottom) -->
+                            <line x1="12" y1="-10" x2="12" y2="10" stroke="#ef4444" stroke-width="2" /> <!-- + (top) -->
+                            <text x="20" y="4" font-size="8" fill="#ffffff">3 V</text>
+                        </g>
+
+                        <!-- Left resistor (18 Ohm) -->
+                        <g transform="translate(105, 40)">
+                            <rect x="-18" y="-8" width="36" height="16" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="4" font-size="7" fill="#ffffff" text-anchor="middle">18 Ω</text>
+                        </g>
+                        <!-- Middle resistor (6 Ohm) -->
+                        <g transform="translate(170, 65)">
+                            <rect x="-8" y="-14" width="16" height="28" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="3" font-size="7" fill="#ffffff" text-anchor="middle">6 Ω</text>
+                        </g>
+                        <!-- Right resistor (3 Ohm) -->
+                        <g transform="translate(300, 90)">
+                            <rect x="-8" y="-18" width="16" height="36" fill="#0f172a" stroke="#cbd5e1" />
+                            <text x="0" y="4" font-size="7" fill="#ffffff" text-anchor="middle">3 Ω</text>
+                        </g>
+
+                        <!-- Current arrows -->
+                        <path d="M 40 140 L 40 120" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple-task)" />
+                        <text x="48" y="125" font-size="8" fill="#a855f7" font-weight="bold">I₁</text>
+
+                        <path d="M 170 140 L 170 135" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple-task)" />
+                        <text x="178" y="132" font-size="8" fill="#a855f7" font-weight="bold">I₂</text>
+
+                        <path d="M 300 140 L 300 120" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple-task)" />
+                        <text x="308" y="125" font-size="8" fill="#a855f7" font-weight="bold">I₃</text>
+
+                        <defs>
+                            <marker id="arrow-purple-task" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#a855f7" /></marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <p class="mb-4 text-sm leading-relaxed">
+                    Refer to the dual-loop schematic. Given the resistance and source potential values, use a combination of Kirchhoff's First Law (at node $b$) and Second Law around both loops to solve for the three branch currents $I_1, I_2,$ and $I_3$. (Note: Assume upward directions as positive for the current vectors $I_1, I_2, I_3$).
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm font-sans">
+                    <div class="space-y-2">
+                        <p class="font-bold">a) Current $I_1$ (in Amperes):</p>
+                        <input type="number" id="task3a-input" class="p-2 border border-slate-300 rounded-lg w-full outline-none focus:ring-2 focus:ring-purple-500" placeholder="Current I1" step="0.01">
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">b) Current $I_2$ (in Amperes):</p>
+                        <input type="number" id="task3b-input" class="p-2 border border-slate-300 rounded-lg w-full outline-none focus:ring-2 focus:ring-purple-500" placeholder="Current I2" step="0.01">
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">c) Current $I_3$ (in Amperes):</p>
+                        <input type="number" id="task3c-input" class="p-2 border border-slate-300 rounded-lg w-full outline-none focus:ring-2 focus:ring-purple-500" placeholder="Current I3" step="0.01">
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask3()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-3')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-3" class="mt-4 font-medium"></p>
+                <div id="sol-3" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-purple-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Step 1: Set up Kirchhoff's First Law at node $b$</b><br>
+                    The currents $I_1$ (from left branch), $I_2$ (from middle branch), and $I_3$ (from right branch) all flow upwards towards node $b$ in the schematic definitions. Thus, they must sum to zero:<br>
+                    $$I_1 + I_2 + I_3 = 0 \implies I_1 = -(I_2 + I_3) \quad (\text{Equation 1})$$</p>
+                    
+                    <p><b>Step 2: Apply the Loop Rule (Loop 1 - Left)</b><br>
+                    Traversing the left loop clockwise (starting at bottom node $d$):<br>
+                    $$+9\text{ V} - I_1 \cdot 18\ \Omega + I_2 \cdot 6\ \Omega - 3\text{ V} = 0$$<br>
+                    $$6 - 18 I_1 + 6 I_2 = 0 \implies 3 I_1 - I_2 = 1 \quad (\text{Equation 2})$$</p>
+
+                    <p><b>Step 3: Apply the Loop Rule (Loop 2 - Right)</b><br>
+                    Traversing the right loop clockwise (starting at bottom node $d$):<br>
+                    $$+3\text{ V} - I_2 \cdot 6\ \Omega + I_3 \cdot 3\ \Omega = 0$$<br>
+                    $$3 - 6 I_2 + 3 I_3 = 0 \implies 2 I_2 - I_3 = 1 \implies I_3 = 2 I_2 - 1 \quad (\text{Equation 3})$$</p>
+
+                    <p><b>Step 4: Substitute Equation 3 into Equation 1</b><br>
+                    $$I_1 = -(I_2 + (2 I_2 - 1)) = -(3 I_2 - 1) = 1 - 3 I_2 \quad (\text{Equation 4})$$</p>
+
+                    <p><b>Step 5: Substitute Equation 4 into Equation 2</b><br>
+                    $$3(1 - 3 I_2) - I_2 = 1 \implies 3 - 9 I_2 - I_2 = 1$$<br>
+                    $$3 - 10 I_2 = 1 \implies 10 I_2 = 2 \implies I_2 = \mathbf{0.20\text{ A}}$$</p>
+
+                    <p><b>Step 6: Solve for remaining currents $I_1$ and $I_3$</b><br>
+                    $$I_3 = 2(0.20) - 1 = 0.40 - 1.0 = \mathbf{-0.60\text{ A}}$$<br>
+                    $$I_1 = 1 - 3(0.20) = 1 - 0.60 = \mathbf{0.40\text{ A}}$$</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Knowledge Check (MCQs) -->
+        <section class="space-y-8 bg-purple-50/30 p-8 rounded-3xl border border-purple-100">
+            <h2 class="text-3xl font-bold text-indigo-900 border-b-2 border-purple-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. What is the fundamental conservation law that underpins Kirchhoff's First Law (The Junction Rule)?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">A: Conservation of momentum.</button>
+                        <button onclick="checkMCQ(1, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">B: Conservation of electric charge.</button>
+                        <button onclick="checkMCQ(1, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">C: Conservation of energy.</button>
+                        <button onclick="checkMCQ(1, 'D', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">D: Conservation of mass.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. What is the fundamental conservation law that underpins Kirchhoff's Second Law (The Loop Rule)?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">A: Conservation of momentum.</button>
+                        <button onclick="checkMCQ(2, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">B: Conservation of electric charge.</button>
+                        <button onclick="checkMCQ(2, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">C: Conservation of energy.</button>
+                        <button onclick="checkMCQ(2, 'D', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">D: Conservation of mass.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. Why does the electric potential difference ($V_A - V_B$) remain identical across different parallel branches connecting two nodes?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-3">A: Because the current is split evenly between the branches.</button>
+                        <button onclick="checkMCQ(3, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-3">B: Because electric fields are conservative, making the work done per unit charge path-independent.</button>
+                        <button onclick="checkMCQ(3, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-3">C: Because the resistivity is inversely proportional to cross-sectional area.</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. If we traverse a resistor $R$ in the direction opposite to the branch current $I$, what is the potential change according to Kirchhoff's sign conventions?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">A: $-I R$ (Potential Drop)</button>
+                        <button onclick="checkMCQ(4, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">B: $+I R$ (Potential Gain)</button>
+                        <button onclick="checkMCQ(4, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">C: Zero, because potential only changes across EMF sources.</button>
+                        <button onclick="checkMCQ(4, 'D', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">D: It remains constant because energy is conserved.</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. According to Kirchhoff's First Law, if $12\text{ A}$ of current enters a junction through two branches, and $7\text{ A}$ leaves through a third branch, what must be the current in the fourth branch?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">A: $5\text{ A}$ entering the junction.</button>
+                        <button onclick="checkMCQ(5, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">B: $5\text{ A}$ leaving the junction.</button>
+                        <button onclick="checkMCQ(5, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">C: $19\text{ A}$ entering the junction.</button>
+                        <button onclick="checkMCQ(5, 'D', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">D: $19\text{ A}$ leaving the junction.</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-purple-200 py-12 px-6 text-center text-sm border-t border-purple-950 font-sans">
+        <p>&copy; 2026 Kirchhoff's Laws &amp; Circuit Analysis Module. State variables and physical vectors formatted in standard LaTeX.</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DYNAMIC STATE FOR INTERACTIVE LAB
+        // ==========================================
+        let simActive = true;
+        let isProbeEnabled = false;
+        let mouseX = 0;
+        let mouseY = 0;
+
+        // Interactive circuit variables
+        let valEMF = 9.0; // V
+        let valR1 = 4.0; // Ohm
+        let valR2 = 2.0; // Ohm
+        let loopCurrent = 1.5; // A (I = V / (R1 + R2))
+
+        // Particle circular loop variables
+        let angleAccumulator = 0;
+        const numVisualElectrons = 16;
+
+        const canvas = document.getElementById('canvas-circular-loop');
+        const ctx = canvas.getContext('2d');
+
+        // ==========================================
+        // INITIALIZATION & SIMULATORS PHYSICS
+        // ==========================================
+
+        function initCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 224;
+        }
+
+        function updateCircuitParams() {
+            valEMF = parseFloat(document.getElementById('slider-voltage').value);
+            valR1 = parseFloat(document.getElementById('slider-r1').value);
+            valR2 = parseFloat(document.getElementById('slider-r2').value);
+
+            document.getElementById('lbl-slider-v').innerText = valEMF.toFixed(1) + ' V';
+            document.getElementById('lbl-slider-r1').innerText = valR1.toFixed(1) + ' Ω';
+            document.getElementById('lbl-slider-r2').innerText = valR2.toFixed(1) + ' Ω';
+
+            // Calculate total current: I = V / (R1 + R2)
+            loopCurrent = valEMF / (valR1 + valR2);
+            document.getElementById('lbl-loop-current').innerText = loopCurrent.toFixed(2) + ' A';
+
+            // Calculate potential drops
+            const v1_drop = -loopCurrent * valR1;
+            const v2_drop = -loopCurrent * valR2;
+
+            document.getElementById('lbl-r1-drop').innerText = v1_drop.toFixed(1) + ' V';
+            document.getElementById('lbl-r2-drop').innerText = v2_drop.toFixed(1) + ' V';
+        }
+
+        function toggleVoltmeterProbe() {
+            isProbeEnabled = document.getElementById('toggle-probe').checked;
+            const indicator = document.getElementById('lbl-probe-active');
+            if (isProbeEnabled) {
+                indicator.classList.remove('hidden');
+            } else {
+                indicator.classList.add('hidden');
+                document.getElementById('lbl-probe-potential').innerText = '0.0 V';
+                document.getElementById('lbl-loop-integration').innerText = '0.0 V';
+            }
+        }
+
+        function resetLoopSim() {
+            document.getElementById('slider-voltage').value = 9.0;
+            document.getElementById('slider-r1').value = 4.0;
+            document.getElementById('slider-r2').value = 2.0;
+            document.getElementById('toggle-probe').checked = false;
+            
+            toggleVoltmeterProbe();
+            updateCircuitParams();
+        }
+
+        // Mouse/Touch tracking for Voltmeter probe inside canvas
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouseX = e.clientX - rect.left;
+            mouseY = e.clientY - rect.top;
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            if (e.touches.length > 0) {
+                mouseX = e.touches[0].clientX - rect.left;
+                mouseY = e.touches[0].clientY - rect.top;
+            }
+        });
+
+        function stepCircularLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = 65;
+
+            // Draw circular wire conduit background
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Draw component graphics on the loop
+            // 1. Battery at bottom (angle = PI/2)
+            const batX = cx + radius * Math.cos(Math.PI / 2);
+            const batY = cy + radius * Math.sin(Math.PI / 2);
+
+            ctx.save();
+            ctx.translate(batX, batY);
+            ctx.rotate(0); // flat at bottom
+            // Draw battery plates
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(-18, -10, 36, 20);
+            
+            ctx.strokeStyle = '#ef4444'; // +
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-6, -8); ctx.lineTo(-6, 8);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#38bdf8'; // -
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(6, -5); ctx.lineTo(6, 5);
+            ctx.stroke();
+            ctx.restore();
+
+            // 2. Resistor R1 at top-left (angle = 5*PI/4)
+            const r1Angle = (5 * Math.PI) / 4;
+            const r1x = cx + radius * Math.cos(r1Angle);
+            const r1y = cy + radius * Math.sin(r1Angle);
+            ctx.save();
+            ctx.translate(r1x, r1y);
+            ctx.rotate(r1Angle + Math.PI/2);
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#f43f5e';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(-14, -6, 28, 12);
+            ctx.strokeRect(-14, -6, 28, 12);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '8px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('R₁', 0, 3);
+            ctx.restore();
+
+            // 3. Resistor R2 at top-right (angle = 7*PI/4)
+            const r2Angle = (7 * Math.PI) / 4;
+            const r2x = cx + radius * Math.cos(r2Angle);
+            const r2y = cy + radius * Math.sin(r2Angle);
+            ctx.save();
+            ctx.translate(r2x, r2y);
+            ctx.rotate(r2Angle + Math.PI/2);
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#fb923c';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(-14, -6, 28, 12);
+            ctx.strokeRect(-14, -6, 28, 12);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '8px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('R₂', 0, 3);
+            ctx.restore();
+
+            // Animate charge carriers (clockwise loop, angle increases)
+            const visualSpeedFactor = 0.015; // scaled speed
+            angleAccumulator += loopCurrent * visualSpeedFactor;
+            if (angleAccumulator >= Math.PI * 2) angleAccumulator -= Math.PI * 2;
+
+            for (let i = 0; i < numVisualElectrons; i++) {
+                const particleAngle = angleAccumulator + (i * (2 * Math.PI / numVisualElectrons));
+                const px = cx + radius * Math.cos(particleAngle);
+                const py = cy + radius * Math.sin(particleAngle);
+
+                ctx.beginPath();
+                ctx.arc(px, py, 3, 0, Math.PI * 2);
+                ctx.fillStyle = '#eab308';
+                ctx.fill();
+            }
+
+            // Interactive Voltmeter Probe rendering
+            if (isProbeEnabled) {
+                // Find nearest point on circle to cursor position
+                const dx = mouseX - cx;
+                const dy = mouseY - cy;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist > 0) {
+                    // project cursor onto circular path
+                    const probeAngle = Math.atan2(dy, dx);
+                    const px = cx + radius * Math.cos(probeAngle);
+                    const py = cy + radius * Math.sin(probeAngle);
+
+                    // Draw probe line from cursor to circle
+                    ctx.strokeStyle = '#a855f7';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(mouseX, mouseY);
+                    ctx.lineTo(px, py);
+                    ctx.stroke();
+
+                    // Draw probe tip dot
+                    ctx.fillStyle = '#ef4444';
+                    ctx.beginPath();
+                    ctx.arc(px, py, 4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Calculate potential at the probe location relative to the negative terminal (bottom-right of battery)
+                    // Let negative terminal be at angle = PI/2 (approx right-hand side of battery plate)
+                    // We integrate potential clockwise starting from bottom-center (theta = PI/2)
+                    let normalizedAngle = (probeAngle - Math.PI/2);
+                    if (normalizedAngle < 0) normalizedAngle += Math.PI * 2;
+
+                    // Clockwise angle progress is normalizedAngle [0 to 2*PI]
+                    // Components are situated at specific angles:
+                    // Battery (0 to PI/2): Potential rises instantaneously to valEMF.
+                    // R1 at 5*PI/4 -> angle = 3*PI/4 in normalized space
+                    // R2 at 7*PI/4 -> angle = 5*PI/4 in normalized space
+                    let potential = 0;
+                    
+                    if (normalizedAngle < Math.PI * 0.75) {
+                        potential = valEMF; // High potential zone before R1
+                    } else if (normalizedAngle < Math.PI * 1.25) {
+                        potential = valEMF - (loopCurrent * valR1); // Intermediate potential zone between R1 and R2
+                    } else {
+                        potential = valEMF - (loopCurrent * valR1) - (loopCurrent * valR2); // Zero potential zone after R2
+                    }
+
+                    // Update UI potential readings
+                    document.getElementById('lbl-probe-potential').innerText = potential.toFixed(2) + ' V';
+                    
+                    // Show loop integration sum: if they trace all the way back around, net drop is zero
+                    const fractionTraced = normalizedAngle / (Math.PI * 2);
+                    const loopSum = valEMF - (loopCurrent * valR1) - (loopCurrent * valR2);
+                    document.getElementById('lbl-loop-integration').innerText = loopSum.toFixed(1) + ' V';
+                }
+            }
+
+            requestAnimationFrame(stepCircularLoop);
+        }
+
+        // ==========================================
+        // WORKBOOK DATA CHECKERS
+        // ==========================================
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        function checkTask1() {
+            const val = parseFloat(document.getElementById('task1-input').value);
+            const msg = document.getElementById('msg-task-1');
+
+            // 5 + I = 9 -> I = 4 A
+            if (Math.abs(val - 4.0) < 0.1) {
+                msg.textContent = "Correct! The current I is exactly 4.0 A entering the node.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Use Kirchhoff's First Law: sum of inflowing currents equals sum of outflowing currents.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask2() {
+            const valA = parseFloat(document.getElementById('task2a-input').value);
+            const valB = parseFloat(document.getElementById('task2b-input').value);
+            const msg = document.getElementById('msg-task-2');
+
+            // a) VA = 6.0 V
+            // b) VB = 1.0 V
+            let correctA = Math.abs(valA - 6.0) < 0.1;
+            let correctB = Math.abs(valB - 1.0) < 0.1;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! The potential drop VA is 6.0 V and the potential drop VB is 1.0 V.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = `Partial Success! ${correctA ? 'Part (a)' : 'Part (b)'} is correct. Check remaining loop equations.`;
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Both answers are incorrect. Check loop rule equations: sum of potential differences around any closed loop is zero.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask3() {
+            const valA = parseFloat(document.getElementById('task3a-input').value);
+            const valB = parseFloat(document.getElementById('task3b-input').value);
+            const task3cInput = document.getElementById('task3c-input');
+            const valC = task3cInput ? parseFloat(task3cInput.value) : NaN;
+            const msg = document.getElementById('msg-task-3');
+
+            // a) I1 = 0.40 A
+            // b) I2 = 0.20 A
+            // c) I3 = -0.60 A
+            let correctA = Math.abs(valA - 0.40) < 0.02;
+            let correctB = Math.abs(valB - 0.20) < 0.02;
+            let correctC = Math.abs(valC - (-0.60)) < 0.02 || Math.abs(valC - 0.60) < 0.02; // accept absolute value or sign
+
+            if (correctA && correctB && correctC) {
+                msg.textContent = "Perfect! The currents are indeed I₁ = 0.40 A, I₂ = 0.20 A, and I₃ = -0.60 A.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB || correctC) {
+                msg.textContent = "Partial Success! Check the mesh currents loop steps. Mind the sign conventions!";
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Use a combination of loop analysis (ΣV = 0) and junction node analysis (ΣI = 0) to solve the simultaneous equations.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        // ==========================================
+        // MCQ SELF ASSESSMENT LOGIC
+        // ==========================================
+        const mcqAnswers = {
+            1: 'B',
+            2: 'C',
+            3: 'B',
+            4: 'B',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected, btnEl) {
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${qNum}`);
+            
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === mcqAnswers[qNum]) {
+                feedback.innerText = "Correct! Well done.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = `Incorrect. The correct answer was option ${mcqAnswers[qNum]}.`;
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-purple-500', 'bg-purple-50');
+            });
+            btnEl.classList.add('ring-2', 'ring-purple-500', 'bg-purple-50');
+        }
+
+        // Launch scripts
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        updateCircuitParams();
+        stepCircularLoop();
+    </script>
+</body>
+</html>
